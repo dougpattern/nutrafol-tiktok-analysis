@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutrafol × TikTok Shop — Strategy Brief · Pattern</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600;700;800&family=STIX+Two+Text:ital,wght@1,400;1,600&family=Inconsolata:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  :root {
+    --blue:#3A55FF; --bright:#009BFF; --purple:#770BFF; --cyan:#0096FA;
+    --lcyan:#84C9F7; --dark:#090A0F; --dark2:#10121A; --gray:#EBF0F5;
+    --muted:#C4D3E3; --grad:linear-gradient(90deg,#0096FA 0%,#770BFF 100%);
+    --grad-cta:linear-gradient(95deg,#009BFF 0%,#3A55FF 100%);
+  }
+
+  html { scroll-behavior:smooth; }
+  body { background:var(--dark); color:#fff; font-family:'Wix Madefor Display',Inter,system-ui,sans-serif; overflow-x:hidden; }
+  ::-webkit-scrollbar { width:3px; }
+  ::-webkit-scrollbar-thumb { background:var(--blue); border-radius:2px; }
+
+  /* NAV */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 48px;
+    background:rgba(9,10,15,0.6); backdrop-filter:blur(24px);
+    border-bottom:1px solid rgba(196,211,227,0.06);
+    transition:all 0.3s;
+  }
+  nav.scrolled { background:rgba(9,10,15,0.95); border-bottom-color:rgba(196,211,227,0.1); }
+  .nav-left { display:flex; align-items:center; gap:16px; }
+  .nav-logo svg { height:20px; width:auto; }
+  .nav-divider { width:1px; height:20px; background:rgba(196,211,227,0.2); }
+  .nav-title { font-size:12px; font-weight:600; letter-spacing:1px; color:var(--muted); text-transform:uppercase; }
+  .nav-right { display:flex; gap:8px; }
+  .pill {
+    padding:4px 12px; border-radius:20px; font-size:9px; font-weight:600;
+    letter-spacing:1.2px; text-transform:uppercase; border:1px solid;
+  }
+  .pill-blue { color:var(--lcyan); border-color:rgba(58,85,255,0.4); background:rgba(58,85,255,0.1); }
+  .pill-green { color:#5EFFA0; border-color:rgba(94,255,160,0.3); background:rgba(94,255,160,0.07);
+    display:flex; align-items:center; gap:5px; }
+  .dot { width:5px; height:5px; border-radius:50%; background:#5EFFA0; animation:pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+
+  /* HERO */
+  .hero {
+    min-height:100vh; display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    padding:120px 48px 80px; text-align:center; position:relative; overflow:hidden;
+  }
+  .hero-bg {
+    position:absolute; inset:0; pointer-events:none;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(58,85,255,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 40% at 20% 60%, rgba(0,150,250,0.1) 0%, transparent 50%),
+                radial-gradient(ellipse 40% 35% at 80% 55%, rgba(119,11,255,0.1) 0%, transparent 50%);
+    animation:bgBreath 8s ease-in-out infinite;
+  }
+  @keyframes bgBreath { 0%,100%{opacity:.7} 50%{opacity:1} }
+
+  /* Animated grid lines */
+  .grid-overlay {
+    position:absolute; inset:0; pointer-events:none; overflow:hidden; opacity:0.03;
+    background-image:
+      linear-gradient(rgba(58,85,255,1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(58,85,255,1) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .piag-bg {
+    position:absolute; width:600px; right:-100px; bottom:-80px;
+    opacity:0.04; pointer-events:none; transform:rotate(-10deg);
+    animation:piagDrift 25s ease-in-out infinite;
+  }
+  @keyframes piagDrift { 0%,100%{transform:rotate(-10deg) scale(1)} 50%{transform:rotate(-7deg) scale(1.04)} }
+
+  .hero-eyebrow {
+    display:flex; align-items:center; gap:12px; margin-bottom:28px;
+    opacity:0; animation:fadeUp .8s ease forwards .2s;
+  }
+  .eyebrow-pill {
+    padding:5px 14px; border-radius:20px; font-size:10px; font-weight:600;
+    letter-spacing:1.5px; text-transform:uppercase;
+  }
+  .ep-tiktok { background:rgba(0,150,250,0.12); border:1px solid rgba(0,150,250,0.3); color:var(--lcyan); }
+  .ep-t1 { background:rgba(119,11,255,0.12); border:1px solid rgba(119,11,255,0.3); color:#C4A8FF; }
+  .ep-x { color:rgba(196,211,227,0.3); font-size:14px; }
+
+  .hero-headline {
+    font-size:clamp(52px,8vw,96px); font-weight:800;
+    letter-spacing:-3px; line-height:1; margin-bottom:12px;
+    opacity:0; animation:fadeUp .9s ease forwards .4s;
+  }
+  .hl-white { color:#fff; }
+  .hl-grad {
+    background:linear-gradient(135deg,#009BFF 0%,#770BFF 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  }
+  .hero-sub {
+    font-size:clamp(16px,2vw,20px); font-weight:500; color:rgba(255,255,255,0.55);
+    letter-spacing:-0.3px; margin-bottom:48px;
+    opacity:0; animation:fadeUp .9s ease forwards .6s;
+  }
+  .hero-sub em {
+    font-family:'STIX Two Text',Georgia,serif; font-style:italic;
+    font-weight:600; color:var(--bright);
+  }
+
+  /* Signal strip */
+  .signal-strip {
+    display:flex; gap:12px; flex-wrap:wrap; justify-content:center;
+    margin-bottom:56px; opacity:0; animation:fadeUp .9s ease forwards .8s;
+  }
+  .signal {
+    padding:8px 18px; border-radius:10px; font-size:11px; font-weight:600;
+    letter-spacing:.5px; border:1px solid; display:flex; align-items:center; gap:7px;
+    transition:transform .3s; cursor:default;
+  }
+  .signal:hover { transform:translateY(-2px); }
+  .s-warn { color:#FFAA44; background:rgba(255,170,68,0.08); border-color:rgba(255,170,68,0.25); }
+  .s-go { color:#5EFFA0; background:rgba(94,255,160,0.07); border-color:rgba(94,255,160,0.22); }
+  .s-info { color:var(--lcyan); background:rgba(0,150,250,0.08); border-color:rgba(0,150,250,0.22); }
+  .s-purple { color:#C4A8FF; background:rgba(119,11,255,0.08); border-color:rgba(119,11,255,0.22); }
+  .s-icon { font-size:13px; }
+
+  /* Hero metrics row */
+  .hero-metrics {
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:rgba(196,211,227,0.08); border-radius:16px; overflow:hidden;
+    border:1px solid rgba(196,211,227,0.08); width:100%; max-width:800px;
+    opacity:0; animation:fadeUp .9s ease forwards 1s;
+  }
+  .hm {
+    padding:22px 20px; background:rgba(16,18,26,0.9); text-align:center;
+    transition:background .3s;
+  }
+  .hm:hover { background:rgba(58,85,255,0.1); }
+  .hm-val {
+    font-size:28px; font-weight:700; letter-spacing:-1px;
+    background:var(--grad); -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent; background-clip:text;
+  }
+  .hm-lbl { font-size:9px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin-top:4px; }
+
+  .scroll-cue {
+    position:absolute; bottom:28px; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    opacity:0; animation:fadeIn 1s ease forwards 1.8s;
+  }
+  .scroll-cue span { font-size:9px; letter-spacing:2px; text-transform:uppercase; color:rgba(196,211,227,0.3); }
+  .chevron {
+    width:16px; height:16px; border-right:1.5px solid rgba(196,211,227,0.25);
+    border-bottom:1.5px solid rgba(196,211,227,0.25); transform:rotate(45deg);
+    animation:bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce { 0%,100%{transform:rotate(45deg) translate(0,0);opacity:.3} 50%{transform:rotate(45deg) translate(3px,3px);opacity:.7} }
+
+  /* GRAD RULE */
+  .rule { height:1px; background:var(--grad); opacity:.35; }
+
+  /* SECTIONS */
+  .section { padding:96px 48px; max-width:1160px; margin:0 auto; }
+
+  .s-label {
+    font-family:'STIX Two Text',Georgia,serif; font-style:italic;
+    font-size:13px; color:var(--bright); letter-spacing:1px;
+    display:block; margin-bottom:10px;
+  }
+  .s-title {
+    font-size:clamp(28px,4vw,44px); font-weight:600; letter-spacing:-1px;
+    line-height:1.1; margin-bottom:14px;
+  }
+  .s-title em {
+    font-family:'STIX Two Text',Georgia,serif; font-style:italic;
+    font-weight:600; color:var(--bright);
+  }
+  .s-desc { font-size:15px; color:var(--muted); max-width:540px; line-height:1.75; margin-bottom:52px; }
+
+  /* REVEAL */
+  .r { opacity:0; transform:translateY(32px); transition:opacity .75s ease, transform .75s ease; }
+  .r.on { opacity:1; transform:none; }
+  .r1 { transition-delay:.1s } .r2 { transition-delay:.2s } .r3 { transition-delay:.3s }
+  .r4 { transition-delay:.4s } .r5 { transition-delay:.5s }
+
+  /* SECTION 1 — SKU DECISION */
+  .sku-row { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .sku-card {
+    background:var(--dark2); border-radius:16px; padding:32px;
+    border:1px solid rgba(196,211,227,0.07); position:relative; overflow:hidden;
+    transition:transform .3s, border-color .3s, box-shadow .3s;
+  }
+  .sku-card:hover { transform:translateY(-4px); }
+  .sku-card.bad:hover { border-color:rgba(255,85,85,0.25); box-shadow:0 20px 50px rgba(255,85,85,0.07); }
+  .sku-card.good:hover { border-color:rgba(0,150,250,0.3); box-shadow:0 20px 50px rgba(0,150,250,0.1); }
+  .sku-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  }
+  .sku-card.bad::before { background:linear-gradient(90deg,#FF5555,#FFAA44); }
+  .sku-card.good::before { background:var(--grad-cta); }
+
+  .sku-verdict {
+    display:inline-flex; align-items:center; gap:6px;
+    padding:4px 12px; border-radius:20px; font-size:9px;
+    font-weight:600; letter-spacing:1px; text-transform:uppercase; margin-bottom:18px;
+  }
+  .sku-verdict.bad { color:#FF7777; background:rgba(255,85,85,0.1); border:1px solid rgba(255,85,85,0.2); }
+  .sku-verdict.good { color:#5EFFA0; background:rgba(94,255,160,0.08); border:1px solid rgba(94,255,160,0.2); }
+  .vdot { width:5px; height:5px; border-radius:50%; }
+  .vdot.bad { background:#FF5555; animation:pulse 1.5s ease-in-out infinite; }
+  .vdot.good { background:#5EFFA0; animation:pulse 2s ease-in-out infinite; }
+
+  .sku-name { font-size:19px; font-weight:600; margin-bottom:4px; }
+  .sku-type { font-size:11px; color:var(--muted); margin-bottom:16px; }
+  .sku-price { font-size:44px; font-weight:800; letter-spacing:-2px; margin-bottom:6px; }
+  .sku-price.bad { color:#FF7777; }
+  .sku-price.good {
+    background:var(--grad); -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent; background-clip:text;
+  }
+  .sku-price-sub { font-size:11px; color:var(--muted); margin-bottom:20px; }
+
+  .attr-row { display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid rgba(196,211,227,0.06); }
+  .attr-row:last-child { border-bottom:none; }
+  .attr-key { font-size:11px; color:rgba(196,211,227,0.5); }
+  .attr-val { font-size:11px; font-weight:600; }
+  .av-red { color:#FF7777; } .av-green { color:#5EFFA0; } .av-muted { color:var(--muted); }
+
+  .sku-insight {
+    margin-top:18px; padding:12px 16px; border-radius:8px;
+    font-size:11px; line-height:1.65;
+  }
+  .sku-insight.bad { background:rgba(255,85,85,0.05); border:1px solid rgba(255,85,85,0.12); color:#FF9999; }
+  .sku-insight.good { background:rgba(0,150,250,0.05); border:1px solid rgba(0,150,250,0.12); color:var(--lcyan); }
+
+  /* SECTION 2 — COMMISSION */
+  .comm-layout { display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:start; }
+
+  .comm-visual {
+    background:var(--dark2); border-radius:20px; padding:40px;
+    border:1px solid rgba(58,85,255,0.15); position:relative; overflow:hidden;
+  }
+  .comm-visual::before {
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(ellipse at 30% 20%, rgba(58,85,255,0.08) 0%, transparent 60%);
+    pointer-events:none;
+  }
+  .comm-label { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:20px; }
+  .comm-track {
+    display:flex; align-items:center; gap:0; margin-bottom:32px;
+    background:rgba(196,211,227,0.07); border-radius:8px; overflow:hidden;
+  }
+  .comm-old {
+    padding:14px 20px; font-size:13px; font-weight:600; color:rgba(196,211,227,0.35);
+    text-decoration:line-through; border-right:1px solid rgba(196,211,227,0.08);
+  }
+  .comm-arrow { padding:14px 16px; color:var(--muted); font-size:18px; }
+  .comm-new {
+    padding:14px 20px; font-size:22px; font-weight:700; letter-spacing:-1px;
+    background:var(--grad); -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent; background-clip:text; flex:1;
+  }
+
+  .comm-bars { display:flex; flex-direction:column; gap:12px; margin-bottom:28px; }
+  .comm-bar-row { display:flex; align-items:center; gap:12px; }
+  .comm-bar-label { font-size:11px; color:var(--muted); width:60px; text-align:right; flex-shrink:0; }
+  .comm-bar-track { flex:1; height:8px; background:rgba(196,211,227,0.08); border-radius:4px; overflow:hidden; }
+  .comm-bar-fill { height:100%; border-radius:4px; width:0; transition:width 1.5s cubic-bezier(.25,.46,.45,.94); }
+  .cbf-old { background:rgba(196,211,227,0.25); }
+  .cbf-new { background:var(--grad); }
+  .comm-bar-val { font-size:11px; font-weight:600; width:36px; }
+  .cbv-old { color:var(--muted); } .cbv-new { color:var(--lcyan); }
+
+  .earn-box {
+    padding:20px; background:rgba(58,85,255,0.07);
+    border:1px solid rgba(58,85,255,0.2); border-radius:12px;
+    display:flex; justify-content:space-between; align-items:center;
+    animation:earnPulse 3s ease-in-out infinite;
+  }
+  @keyframes earnPulse { 0%,100%{border-color:rgba(58,85,255,.2)} 50%{border-color:rgba(58,85,255,.45);box-shadow:0 0 24px rgba(58,85,255,.12)} }
+  .earn-label { font-size:11px; color:var(--muted); }
+  .earn-val { font-size:24px; font-weight:700; letter-spacing:-1px; color:var(--lcyan); }
+  .earn-sub { font-size:10px; color:rgba(196,211,227,0.4); margin-top:2px; }
+
+  .comm-actions { display:flex; flex-direction:column; gap:16px; }
+  .action-card {
+    background:var(--dark2); border-radius:12px; padding:22px 24px;
+    border:1px solid rgba(196,211,227,0.08); transition:all .3s;
+  }
+  .action-card:hover { border-color:rgba(58,85,255,0.3); transform:translateX(4px); }
+  .ac-title { font-size:14px; font-weight:600; margin-bottom:5px; display:flex; align-items:center; gap:8px; }
+  .ac-icon { font-size:16px; }
+  .ac-body { font-size:12px; color:var(--muted); line-height:1.65; }
+
+  .action-card.urgent { border-color:rgba(58,85,255,0.25); animation:earnPulse 3s ease-in-out infinite; }
+
+  /* SECTION 3 — SHOP HEALTH */
+  .health-row { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:20px; }
+  .hcard {
+    background:var(--dark2); border-radius:14px; padding:24px 22px;
+    border:1px solid rgba(196,211,227,0.07); position:relative; overflow:hidden;
+    transition:all .3s;
+  }
+  .hcard::after {
+    content:''; position:absolute; top:0; left:0; right:0; height:2px; border-radius:14px 14px 0 0;
+  }
+  .hcard.hred::after { background:linear-gradient(90deg,#FF5555,#FF8855); }
+  .hcard.hamber::after { background:linear-gradient(90deg,#FFAA44,#FFD044); }
+  .hcard.hpurp::after { background:linear-gradient(90deg,#770BFF,#3A55FF); }
+  .hcard.hred:hover { box-shadow:0 16px 40px rgba(255,85,85,0.08); border-color:rgba(255,85,85,0.2); transform:translateY(-3px); }
+  .hcard.hamber:hover { box-shadow:0 16px 40px rgba(255,170,68,0.08); border-color:rgba(255,170,68,0.2); transform:translateY(-3px); }
+  .hcard.hpurp:hover { box-shadow:0 16px 40px rgba(119,11,255,0.1); border-color:rgba(119,11,255,0.25); transform:translateY(-3px); }
+
+  .hcard-status { font-size:8px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:12px; display:flex; align-items:center; gap:5px; }
+  .hcard-status.red { color:#FF7777; } .hcard-status.amber { color:#FFAA44; } .hcard-status.purple { color:#C4A8FF; }
+  .hs-dot { width:5px; height:5px; border-radius:50%; }
+  .hs-dot.red { background:#FF5555; animation:pulse 1.5s ease-in-out infinite; }
+  .hs-dot.amber { background:#FFAA44; animation:pulse 2s ease-in-out infinite; }
+  .hs-dot.purple { background:var(--purple); }
+  .hcard-val { font-size:26px; font-weight:700; letter-spacing:-1px; margin-bottom:4px; }
+  .hcard-key { font-size:11px; color:var(--muted); }
+  .hcard-note { font-size:10px; color:rgba(196,211,227,0.45); margin-top:8px; line-height:1.5; }
+
+  .warn-row { display:flex; flex-direction:column; gap:10px; }
+  .wblock {
+    padding:18px 22px; border-radius:12px; display:flex; gap:14px;
+    border:1px solid; transition:border-color .3s;
+  }
+  .wblock.wred { background:rgba(255,85,85,0.04); border-color:rgba(255,85,85,0.12); }
+  .wblock.wred:hover { border-color:rgba(255,85,85,0.28); }
+  .wblock.wamber { background:rgba(255,170,68,0.04); border-color:rgba(255,170,68,0.12); }
+  .wblock.wamber:hover { border-color:rgba(255,170,68,0.28); }
+  .wi { font-size:16px; flex-shrink:0; margin-top:2px; }
+  .wt { font-size:13px; font-weight:600; margin-bottom:3px; }
+  .wb { font-size:11px; color:var(--muted); line-height:1.65; }
+
+  /* SECTION 4 — ROUTING */
+  .routing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .rcard {
+    background:var(--dark2); border-radius:14px; padding:28px 24px;
+    border:1px solid rgba(196,211,227,0.07); position:relative; overflow:hidden;
+    transition:all .3s;
+  }
+  .rcard::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; }
+  .rcard.m1::before,.rcard.m2::before { background:var(--grad-cta); }
+  .rcard.m4::before { background:var(--grad); }
+  .rcard.cold::before { background:linear-gradient(90deg,#770BFF,#3A55FF); }
+
+  .rcard:hover { transform:translateY(-3px); }
+  .rcard.m1:hover,.rcard.m2:hover { border-color:rgba(0,155,255,0.3); box-shadow:0 16px 40px rgba(0,155,255,0.08); }
+  .rcard.m4:hover { border-color:rgba(58,85,255,0.3); box-shadow:0 16px 40px rgba(58,85,255,0.08); }
+  .rcard.cold { grid-column:1 / -1; border-color:rgba(119,11,255,0.2); }
+  .rcard.cold:hover { border-color:rgba(119,11,255,0.4); box-shadow:0 16px 40px rgba(119,11,255,0.1); }
+
+  .rcard-num {
+    font-family:'STIX Two Text',Georgia,serif; font-style:italic;
+    font-size:13px; color:var(--bright); margin-bottom:8px; display:block;
+  }
+  .rcard-num.p { color:#C4A8FF; }
+  .rcard-name { font-size:17px; font-weight:600; margin-bottom:8px; }
+  .rcard-body { font-size:12px; color:var(--muted); line-height:1.7; }
+  .live-tag {
+    position:absolute; top:18px; right:18px;
+    display:flex; align-items:center; gap:4px;
+    padding:3px 9px; border-radius:10px; font-size:8px; font-weight:600; letter-spacing:1px; text-transform:uppercase;
+    color:#5EFFA0; background:rgba(94,255,160,0.07); border:1px solid rgba(94,255,160,0.18);
+  }
+
+  /* FOOTER */
+  footer {
+    padding:52px 48px; border-top:1px solid rgba(196,211,227,0.07);
+    position:relative; overflow:hidden;
+  }
+  .footer-glow {
+    position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse at 50% 120%, rgba(58,85,255,0.07) 0%, transparent 60%);
+  }
+  .footer-inner {
+    max-width:1160px; margin:0 auto;
+    display:flex; flex-direction:column; align-items:center; gap:18px; position:relative; z-index:1;
+  }
+  .footer-logo svg { height:24px; }
+  .footer-grad-line { width:100px; height:1px; background:var(--grad); opacity:.4; }
+  .footer-copy { font-size:12px; color:rgba(196,211,227,0.35); }
+
+  /* KEYFRAMES */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    nav{padding:14px 20px}
+    .hero{padding:100px 20px 60px}
+    .section{padding:72px 20px}
+    .sku-row,.comm-layout,.health-row,.routing-grid{grid-template-columns:1fr}
+    .rcard.cold{grid-column:auto}
+    footer{padding:40px 20px}
+    .hero-metrics{grid-template-columns:repeat(2,1fr)}
+    .nav-title{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-left">
+    <div class="nav-logo">
+      <svg viewBox="0 0 675 135.7" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#009BFF" d="M81.55,0.99L0.99,81.55c-1.32,1.32-1.32,3.47,0,4.8l19.84,19.84c1.32,1.32,3.47,1.32,4.8,0l80.56-80.56c1.32-1.32,1.32-3.47,0-4.8L86.35,0.99C85.02-.33,82.88-.33,81.55,0.99z"/>
+        <path fill="#009BFF" d="M114.73,34.17L67.37,81.54c-1.32,1.32-1.32,3.47,0,4.8l19.84,19.84c1.32,1.32,3.47,1.32,4.8,0l47.36-47.36c1.32-1.32,1.32-3.47,0-4.8l-19.84-19.84C118.2,32.85,116.05,32.85,114.73,34.17z"/>
+        <path fill="#F2F2F2" d="M254.36,64.21c0,24.35-18.47,42.98-40.69,42.98c-12.74,0-22.39-5.23-28.6-13.73v40.25c0,1.1-.89,2-2,2h-13.65c-1.1,0-2-.89-2-2V25.35c0-1.1.89-2,2-2h13.65c1.1,0,2,.89,2,2v9.77c6.21-8.66,15.85-13.89,28.6-13.89C235.9,21.23,254.36,40.02,254.36,64.21zM236.71,64.21c0-15.2-11.11-26.15-25.82-26.15c-14.71,0-25.82,10.95-25.82,26.15c0,15.2,11.11,26.15,25.82,26.15C225.6,90.35,236.71,79.4,236.71,64.21z"/>
+        <path fill="#F2F2F2" d="M347.84,25.35v77.71c0,1.1-.89,2-2,2h-13.65c-1.1,0-2-.89-2-2v-9.77c-6.21,8.66-15.85,13.89-28.6,13.89c-22.22,0-40.69-18.79-40.69-42.98c0-24.35,18.46-42.98,40.69-42.98c12.74,0,22.39,5.23,28.6,13.73v-9.6c0-1.1.89-2,2-2h13.65C346.95,23.35,347.84,24.25,347.84,25.35zM330.19,64.21c0-15.2-11.11-26.15-25.82-26.15s-25.82,10.95-25.82,26.15c0,15.2,11.11,26.15,25.82,26.15S330.19,79.4,330.19,64.21z"/>
+        <path fill="#F2F2F2" d="M493.81,91.01c9.04,0,15.99-3.75,20.09-8.81c.61-.75,1.69-.91,2.52-.42l11.12,6.5c1.02.59,1.33,1.95.62,2.89c-7.59,10.04-19.37,16.03-34.51,16.03c-26.96,0-44.45-18.46-44.45-42.98c0-24.18,17.48-42.98,43.14-42.98c24.35,0,41.02,19.61,41.02,43.14c0,2.45-.33,5.07-.65,7.35h-65.04C470.44,84.47,480.74,91.01,493.81,91.01zM515.54,57.34c-2.45-14.05-12.75-20.1-23.37-20.1c-13.24,0-22.22,7.84-24.67,20.1H515.54z"/>
+        <path fill="#F2F2F2" d="M675,54.89v48.17c0,1.1-.89,2-2,2h-13.65c-1.1,0-2-.89-2-2V56.69c0-12.42-7.19-18.96-18.3-18.96c-11.6,0-20.75,6.86-20.75,23.53v41.8c0,1.1-.89,2-2,2h-13.65c-1.1,0-2-.89-2-2V25.35c0-1.1.89-2,2-2h13.65c1.1,0,2,.89,2,2v8.46c5.39-8.5,14.22-12.58,25.33-12.58C661.93,21.23,675,33.65,675,54.89z"/>
+        <path fill="#F2F2F2" d="M583.58,21.88c-10.29,0-20.26,4.09-25.16,15.2V25.35c0-1.1-.89-2-2-2h-13.65c-1.1,0-2,.89-2,2v77.71c0,1.1.89,2,2,2h13.65c1.1,0,2-.89,2-2V63.88c0-18.3,13.28-22.88,25.16-22.88h6.15c1.1,0,2-.89,2-2V23.88c0-1.1-.89-2-2-2H583.58z"/>
+        <path fill="#F2F2F2" d="M397.4,40.35c1.1,0,2-.89,2-2v-13c0-1.1-.89-2-2-2h-21V2c0-1.1-.89-2-2-2h-13.65c-1.1,0-2,.89-2,2v78.96c0,16.77,8.09,24.83,24.97,24.83l13.68-.01c1.1,0,2-.9,2-2V91.42c0-1.1-.9-2-2-2c-2.84,0-8.3-.01-10.5-.01c-8.05,0-10.5-2.09-10.5-9.85V40.35H397.4z"/>
+        <path fill="#F2F2F2" d="M445.33,40.35c1.1,0,2-.89,2-2v-13c0-1.1-.89-2-2-2h-21V2c0-1.1-.89-2-2-2h-13.65c-1.1,0-2,.89-2,2v78.96c0,16.77,8.09,24.83,24.97,24.83l13.68-.01c1.1,0,1.99-.9,1.99-2V91.42c0-1.1-.9-2-2-2c-2.84,0-8.3-.01-10.5-.01c-8.05,0-10.5-2.09-10.5-9.85V40.35H445.33z"/>
+      </svg>
+    </div>
+    <div class="nav-divider"></div>
+    <div class="nav-title">TikTok Shop Analysis</div>
+  </div>
+  <div class="nav-right">
+    <div class="pill pill-blue">Nutrafol · T1</div>
+    <div class="pill pill-green"><span class="dot"></span>Cold Start</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-overlay"></div>
+  <svg class="piag-bg" viewBox="0 0 520.05 397.14" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#fff" d="M302.18,3.68L3.68,302.18c-4.91,4.91-4.91,12.87,0,17.77l73.51,73.51c4.91,4.91,12.87,4.91,17.77,0L393.46,94.97c4.91-4.91,4.91-12.87,0-17.77L319.95,3.68c-4.91-4.91-12.87-4.91-17.77,0Z"/>
+    <path fill="#fff" d="M425.09,126.65l-175.49,175.49c-4.91,4.91-4.91,12.87,0,17.77l73.51,73.51c4.91,4.91,12.87,4.91,17.77,0l175.5-175.49c4.91-4.91,4.91-12.87,0-17.77l-73.51-73.51c-4.91-4.91-12.87-4.91-17.77,0Z"/>
+  </svg>
+
+  <div class="hero-eyebrow">
+    <span class="eyebrow-pill ep-tiktok">TikTok Shop</span>
+    <span class="ep-x">×</span>
+    <span class="eyebrow-pill ep-t1">T1 Cold Start</span>
+  </div>
+
+  <h1 class="hero-headline">
+    <span class="hl-white">Nutra</span><span class="hl-grad">fol</span>
+  </h1>
+
+  <p class="hero-sub">
+    A creator <em>strategy</em> brief for TikTok Shop
+  </p>
+
+  <div class="signal-strip">
+    <div class="signal s-warn"><span class="s-icon">⚠</span> $88 price gap — 3–4× sweet spot</div>
+    <div class="signal s-go"><span class="s-icon">✓</span> Serum = lead SKU</div>
+    <div class="signal s-warn"><span class="s-icon">⚡</span> Commission: raise to 20–22%</div>
+    <div class="signal s-info"><span class="s-icon">🔍</span> Confirm 1P seller</div>
+    <div class="signal s-purple"><span class="s-icon">◎</span> Modules 1 · 2 · 4 active</div>
+  </div>
+
+  <div class="hero-metrics">
+    <div class="hm">
+      <div class="hm-val" data-target="88" data-prefix="$">$0</div>
+      <div class="hm-lbl">Hero SKU / mo</div>
+    </div>
+    <div class="hm">
+      <div class="hm-val" data-target="22" data-suffix="%">0%</div>
+      <div class="hm-lbl">Target Comm.</div>
+    </div>
+    <div class="hm">
+      <div class="hm-val" data-target="12" data-prefix="$" data-suffix="K">$0K</div>
+      <div class="hm-lbl">Est. L30D GMV</div>
+    </div>
+    <div class="hm">
+      <div class="hm-val" data-target="416" data-suffix=" units">0 units</div>
+      <div class="hm-lbl">Peak Volume</div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <div class="chevron"></div>
+  </div>
+</div>
+
+<div class="rule"></div>
+
+<!-- SECTION 1: SKU STRATEGY -->
+<section class="section">
+  <span class="s-label r">01.</span>
+  <h2 class="s-title r r1">SKU <em>decision</em></h2>
+  <p class="s-desc r r2">Two candidates. The capsules have a price problem for TikTok. The serum is creator-ready.</p>
+
+  <div class="sku-row">
+    <div class="sku-card bad r r2">
+      <div class="sku-verdict bad"><span class="vdot bad"></span>Price Warning</div>
+      <div class="sku-name">Women's Hair Growth</div>
+      <div class="sku-type">120 Capsules · Monthly Supply</div>
+      <div class="sku-price bad">$88</div>
+      <div class="sku-price-sub">per month — 3–4× above TikTok sweet spot (&lt;$30)</div>
+      <div class="attr-row"><span class="attr-key">Demonstrability</span><span class="attr-val av-red">Weak</span></div>
+      <div class="attr-row"><span class="attr-key">Benefit Clarity</span><span class="attr-val av-green">Strong</span></div>
+      <div class="attr-row"><span class="attr-key">Benefit Speed</span><span class="attr-val av-muted">Slow</span></div>
+      <div class="attr-row"><span class="attr-key">Creator Content</span><span class="attr-val av-red">Hard to show</span></div>
+      <div class="sku-insight bad">⚠ At $88, even 20% commission = $17.60/sale. Creator volume will require magnetic content to overcome the high price barrier on TikTok.</div>
+    </div>
+
+    <div class="sku-card good r r3">
+      <div class="sku-verdict good"><span class="vdot good"></span>Recommended Lead SKU</div>
+      <div class="sku-name">Hair Growth Serum</div>
+      <div class="sku-type">Topical · Visual Routine Format</div>
+      <div class="sku-price good">$49–69</div>
+      <div class="sku-price-sub">lower barrier · creator-native application content</div>
+      <div class="attr-row"><span class="attr-key">Demonstrability</span><span class="attr-val av-green">Yes — visual</span></div>
+      <div class="attr-row"><span class="attr-key">Benefit Clarity</span><span class="attr-val av-green">Strong</span></div>
+      <div class="attr-row"><span class="attr-key">TikTok Fit</span><span class="attr-val av-green">High</span></div>
+      <div class="attr-row"><span class="attr-key">Creator Content</span><span class="attr-val av-green">Routine-ready</span></div>
+      <div class="sku-insight good">→ Serum leads on TikTok. Lower price, visible scalp application, and routine-format content make it naturally creator-friendly. Use capsules as the upsell.</div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- SECTION 2: COMMISSION -->
+<section class="section">
+  <span class="s-label r">02.</span>
+  <h2 class="s-title r r1">Commission <em>signal</em></h2>
+  <p class="s-desc r r2">Current open plan rates won't move creators at this price point. This needs to change before any outreach starts.</p>
+
+  <div class="comm-layout">
+    <div class="comm-visual r r2">
+      <div class="comm-label">Commission Rate</div>
+      <div class="comm-track">
+        <div class="comm-old">10–15%</div>
+        <div class="comm-arrow">→</div>
+        <div class="comm-new">20–22%</div>
+      </div>
+
+      <div class="comm-bars">
+        <div class="comm-bar-row">
+          <div class="comm-bar-label">Current</div>
+          <div class="comm-bar-track"><div class="comm-bar-fill cbf-old" data-width="62"></div></div>
+          <div class="comm-bar-val cbv-old">~12%</div>
+        </div>
+        <div class="comm-bar-row">
+          <div class="comm-bar-label">Target</div>
+          <div class="comm-bar-track"><div class="comm-bar-fill cbf-new" data-width="90"></div></div>
+          <div class="comm-bar-val cbv-new">22%</div>
+        </div>
+      </div>
+
+      <div class="earn-box">
+        <div>
+          <div class="earn-label">Earnings per sale at 20% · $88 AOV</div>
+          <div class="earn-sub">Competitive for premium — but volume needs content pull</div>
+        </div>
+        <div style="text-align:right">
+          <div class="earn-val">$17.60</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comm-actions r r3">
+      <div class="action-card urgent">
+        <div class="ac-title"><span class="ac-icon">⚡</span> Raise before outreach</div>
+        <div class="ac-body">Raise commission to 20–22% before contacting any creator. At the current 10–15% rate, the math doesn't work for creators to prioritize this brand.</div>
+      </div>
+      <div class="action-card">
+        <div class="ac-title"><span class="ac-icon">🎯</span> Serum-first commission logic</div>
+        <div class="ac-body">Apply the elevated rate to the serum SKU first. The lower price creates more volume, giving creators faster social proof and repeat commissions.</div>
+      </div>
+      <div class="action-card">
+        <div class="ac-title"><span class="ac-icon">📈</span> Creator volume strategy</div>
+        <div class="ac-body">At $88 AOV with 20%, $17.60/sale is competitive for the premium segment — but you'll need magnetic creative to drive the volume required at this price tier.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- SECTION 3: SHOP HEALTH -->
+<section class="section">
+  <span class="s-label r">03.</span>
+  <h2 class="s-title r r1">Shop <em>health</em></h2>
+  <p class="s-desc r r2">Three active signals. No social proof flywheel yet. Needs cleanup before creator traffic arrives.</p>
+
+  <div class="health-row">
+    <div class="hcard hred r r2">
+      <div class="hcard-status red"><span class="hs-dot red"></span>Critical</div>
+      <div class="hcard-val">Very Low</div>
+      <div class="hcard-key">Sales Volume</div>
+      <div class="hcard-note">3–416 units across listings. No flywheel established yet.</div>
+    </div>
+    <div class="hcard hamber r r3">
+      <div class="hcard-status amber"><span class="hs-dot amber"></span>Mixed</div>
+      <div class="hcard-val">3.7–5.0★</div>
+      <div class="hcard-key">Rating Range</div>
+      <div class="hcard-note">Inconsistent across listings. Low review volume limits credibility signal.</div>
+    </div>
+    <div class="hcard hpurp r r4">
+      <div class="hcard-status purple"><span class="hs-dot purple"></span>Unlikely</div>
+      <div class="hcard-val">Star Shop</div>
+      <div class="hcard-key">Eligibility</div>
+      <div class="hcard-note">Volume thresholds not met. Not a priority at cold start phase.</div>
+    </div>
+  </div>
+
+  <div class="warn-row" style="margin-top:16px">
+    <div class="wblock wred r r3">
+      <span class="wi">🔍</span>
+      <div>
+        <div class="wt">Confirm 1P seller status</div>
+        <div class="wb">Multiple listings suggest possible reseller fragmentation. Verify Nutrafol is the 1P seller before scaling creator campaigns — reseller listings will dilute performance data and split commission pools.</div>
+      </div>
+    </div>
+    <div class="wblock wamber r r4">
+      <span class="wi">💬</span>
+      <div>
+        <div class="wt">No social proof flywheel yet</div>
+        <div class="wb">First creator wave should be engineered to generate both sales and authentic reviews simultaneously. Low review volume means creators can't lean on existing proof.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- SECTION 4: ROUTING -->
+<section class="section">
+  <span class="s-label r">04.</span>
+  <h2 class="s-title r r1">Active <em>playbooks</em></h2>
+  <p class="s-desc r r2">Modules 1, 2, and 4 are running alongside the Cold Start Playbook — each targeting a specific lever.</p>
+
+  <div class="routing-grid">
+    <div class="rcard m1 r r2">
+      <div class="live-tag"><span class="dot"></span>Active</div>
+      <span class="rcard-num">01.</span>
+      <div class="rcard-name">Creator Seeding</div>
+      <div class="rcard-body">Identify and seed micro creators in hair care. Serum-first approach — visual routine content, $49–69 price anchoring with capsule upsell path.</div>
+    </div>
+    <div class="rcard m2 r r3">
+      <div class="live-tag"><span class="dot"></span>Active</div>
+      <span class="rcard-num">02.</span>
+      <div class="rcard-name">Shop Optimization</div>
+      <div class="rcard-body">Consolidate listings, confirm 1P status, improve review velocity, and build shop health signals ahead of creator-driven traffic.</div>
+    </div>
+    <div class="rcard m4 r r4">
+      <div class="live-tag"><span class="dot"></span>Active</div>
+      <span class="rcard-num">04.</span>
+      <div class="rcard-name">Commission Elevation</div>
+      <div class="rcard-body">Raise to 20–22% before any outreach. Lock in the rate, then activate creator cohort. Track earnings-per-sale as the primary creator motivation metric.</div>
+    </div>
+    <div class="rcard cold r r3">
+      <div class="live-tag"><span class="dot"></span>Active</div>
+      <span class="rcard-num p">CS.</span>
+      <div class="rcard-name">Cold Start Playbook</div>
+      <div class="rcard-body">Full cold start sequence: commission elevation → first creator cohort (hair care audience) → serum as entry SKU → capsules as upsell → review flywheel built from first wave. Goal: establish proof before scaling spend.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-glow"></div>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <svg viewBox="0 0 675 135.7" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#009BFF" d="M81.55,0.99L0.99,81.55c-1.32,1.32-1.32,3.47,0,4.8l19.84,19.84c1.32,1.32,3.47,1.32,4.8,0l80.56-80.56c1.32-1.32,1.32-3.47,0-4.8L86.35,0.99C85.02-.33,82.88-.33,81.55,0.99z"/>
+        <path fill="#009BFF" d="M114.73,34.17L67.37,81.54c-1.32,1.32-1.32,3.47,0,4.8l19.84,19.84c1.32,1.32,3.47,1.32,4.8,0l47.36-47.36c1.32-1.32,1.32-3.47,0-4.8l-19.84-19.84C118.2,32.85,116.05,32.85,114.73,34.17z"/>
+        <path fill="#F2F2F2" d="M254.36,64.21c0,24.35-18.47,42.98-40.69,42.98c-12.74,0-22.39-5.23-28.6-13.73v40.25c0,1.1-.89,2-2,2h-13.65c-1.1,0-2-.89-2-2V25.35c0-1.1.89-2,2-2h13.65c1.1,0,2,.89,2,2v9.77c6.21-8.66,15.85-13.89,28.6-13.89C235.9,21.23,254.36,40.02,254.36,64.21zM236.71,64.21c0-15.2-11.11-26.15-25.82-26.15c-14.71,0-25.82,10.95-25.82,26.15c0,15.2,11.11,26.15,25.82,26.15C225.6,90.35,236.71,79.4,236.71,64.21z"/>
+        <path fill="#F2F2F2" d="M675,54.89v48.17c0,1.1-.89,2-2,2h-13.65c-1.1,0-2-.89-2-2V56.69c0-12.42-7.19-18.96-18.3-18.96c-11.6,0-20.75,6.86-20.75,23.53v41.8c0,1.1-.89,2-2,2h-13.65c-1.1,0-2-.89-2-2V25.35c0-1.1.89-2,2-2h13.65c1.1,0,2,.89,2,2v8.46c5.39-8.5,14.22-12.58,25.33-12.58C661.93,21.23,675,33.65,675,54.89z"/>
+        <path fill="#F2F2F2" d="M583.58,21.88c-10.29,0-20.26,4.09-25.16,15.2V25.35c0-1.1-.89-2-2-2h-13.65c-1.1,0-2,.89-2,2v77.71c0,1.1.89,2,2,2h13.65c1.1,0,2-.89,2-2V63.88c0-18.3,13.28-22.88,25.16-22.88h6.15c1.1,0,2-.89,2-2V23.88c0-1.1-.89-2-2-2H583.58z"/>
+        <path fill="#F2F2F2" d="M397.4,40.35c1.1,0,2-.89,2-2v-13c0-1.1-.89-2-2-2h-21V2c0-1.1-.89-2-2-2h-13.65c-1.1,0-2,.89-2,2v78.96c0,16.77,8.09,24.83,24.97,24.83l13.68-.01c1.1,0,2-.9,2-2V91.42c0-1.1-.9-2-2-2c-2.84,0-8.3-.01-10.5-.01c-8.05,0-10.5-2.09-10.5-9.85V40.35H397.4z"/>
+        <path fill="#F2F2F2" d="M445.33,40.35c1.1,0,2-.89,2-2v-13c0-1.1-.89-2-2-2h-21V2c0-1.1-.89-2-2-2h-13.65c-1.1,0-2,.89-2,2v78.96c0,16.77,8.09,24.83,24.97,24.83l13.68-.01c1.1,0,1.99-.9,1.99-2V91.42c0-1.1-.9-2-2-2c-2.84,0-8.3-.01-10.5-.01c-8.05,0-10.5-2.09-10.5-9.85V40.35H445.33z"/>
+      </svg>
+    </div>
+    <div class="footer-grad-line"></div>
+    <div class="footer-copy">Built for ecommerce. Powered by AI.</div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40));
+
+  // Reveal on scroll
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); });
+  }, {threshold:0.12});
+  document.querySelectorAll('.r').forEach(el => ro.observe(el));
+
+  // Counter animation
+  function counter(el) {
+    const target = +el.dataset.target;
+    const pre = el.dataset.prefix||'', suf = el.dataset.suffix||'';
+    const dur = 1600, t0 = performance.now();
+    const ease = t => 1 - Math.pow(1-t, 3);
+    (function tick(now){
+      const p = Math.min((now-t0)/dur, 1);
+      el.textContent = pre + Math.round(ease(p)*target).toLocaleString() + suf;
+      if(p < 1) requestAnimationFrame(tick);
+    })(t0);
+  }
+  const co = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ document.querySelectorAll('[data-target]').forEach(counter); co.disconnect(); }});
+  }, {threshold:0.5});
+  const hm = document.querySelector('.hero-metrics');
+  if(hm) co.observe(hm);
+
+  // Commission bars
+  const bro = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        document.querySelectorAll('.comm-bar-fill').forEach(b => {
+          b.style.width = b.dataset.width + '%';
+        });
+        bro.disconnect();
+      }
+    });
+  }, {threshold:0.4});
+  const cv = document.querySelector('.comm-visual');
+  if(cv) bro.observe(cv);
+</script>
+</body>
+</html>
